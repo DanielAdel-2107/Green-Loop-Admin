@@ -1,7 +1,7 @@
 import 'package:green_loop_admin/core/utilies/assets/images/app_images.dart';
 
 String getImageName({required String categoryName}) {
-  var image;
+  String image = "";
   switch (categoryName) {
     case "Plastic":
       image = AppImages.plasticImage;
@@ -23,5 +23,5 @@ String getImageName({required String categoryName}) {
       break;
     default:
   }
-  return image ?? "assets/images/cardboard.png";
+  return image;
 }

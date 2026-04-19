@@ -1,6 +1,5 @@
 // import 'package:green_loop/features/auth/sign_in/models/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
 
 class CacheHelper {
   static late SharedPreferences sharedPreferences;

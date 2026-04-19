@@ -15,4 +15,5 @@ Future<String?> uploadFileToSupabaseStorage({required File file}) async {
   } on Exception catch (e) {
     log(e.toString());
   }
+  return null;
 }

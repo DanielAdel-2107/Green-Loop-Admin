@@ -20,7 +20,7 @@ class LanguageSwitch extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 5),
           child: Switch(
-            activeColor: Colors.black,
+            activeThumbColor: Colors.black,
             value: isEnglish,
             onChanged: (value) {
               if (value) {

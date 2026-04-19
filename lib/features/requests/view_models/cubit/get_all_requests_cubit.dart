@@ -135,9 +135,9 @@ class GetAllRequestsCubit extends Cubit<GetAllRequestsState> {
         "company_name": getCompanyName(companyController.text),
         "status": "Accepted"
       }).eq("id", requestId);
-      await getIt<SupabaseClient>().from("vouchers").upsert(
-          {"voucher": voucher, "user_id": userId}).eq("user_id", requestId);
-      getAllRequests();
+      await getIt<SupabaseClient>()
+          .from("vouchers")
+          .upsert({"voucher": voucher, "user_id": userId});
       emit(GetAllRequestsUpdated());
     } catch (e) {
       emit(GetAllRequestsFailed(errorMessage: e.toString()));
@@ -150,9 +150,6 @@ class GetAllRequestsCubit extends Cubit<GetAllRequestsState> {
       await getIt<SupabaseClient>().from("recycle_request").update({
         "status": "Rejected",
       }).eq("id", requestId);
-      emit(GetAllRequestsLoading());
-      await Future.delayed(Duration(milliseconds: 500));
-      getAllRequests();
       emit(GetAllRequestsUpdated());
     } catch (e) {
       emit(GetAllRequestsFailed(errorMessage: e.toString()));
