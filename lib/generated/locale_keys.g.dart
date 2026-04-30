@@ -23,6 +23,7 @@ abstract class  LocaleKeys {
   static const request_details_ProductQuantity = 'request_details.ProductQuantity';
   static const request_details_ProductPrice = 'request_details.ProductPrice';
   static const request_details_UserName = 'request_details.UserName';
+  static const request_details_UserPhone = 'request_details.UserPhone';
   static const request_details_CompanyName = 'request_details.CompanyName';
   static const request_details_NotAssign = 'request_details.NotAssign';
   static const request_details_CompanyRecive = 'request_details.CompanyRecive';

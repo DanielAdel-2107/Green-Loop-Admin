@@ -51,6 +51,10 @@ class RequestDetailsScreenBody extends StatelessWidget {
             value: request.userName,
           ),
           RequestDetailsListTile(
+            title: LocaleKeys.request_details_UserPhone.tr(),
+            value: request.userPhone ?? LocaleKeys.request_details_NotAssign.tr(),
+          ),
+          RequestDetailsListTile(
             title: LocaleKeys.request_details_CompanyName.tr(),
             value: request.companyName ??
                 LocaleKeys.request_details_NotAssign.tr(),
