@@ -8,6 +8,7 @@ class RequestModel {
   final String? companyName;
   final String userName;
   final String? userPhone;
+  final String? userEmail;
   final String userId;
   final String status;
   final bool isComplete;
@@ -16,6 +17,7 @@ class RequestModel {
     required this.id,
     required this.userName,
     this.userPhone,
+    this.userEmail,
     required this.productPrice,
     required this.productQuantity,
     required this.productName,
@@ -32,6 +34,7 @@ class RequestModel {
       id: json['id'],
       userName: json['user_name'],
       userPhone: json['user_phone'],
+      userEmail: json['user_email'],
       productPrice: (json['product_price']).toDouble(),
       productQuantity: (json['product_quantity']).toDouble(),
       productName: json['product_name'],
@@ -54,6 +57,7 @@ class RequestModel {
         'company_name': companyName,
         'user_name': userName,
         'user_phone': userPhone,
+        'user_email': userEmail,
         'user_id': userId,
         'status': status,
         'complete_request': isComplete,
@@ -61,6 +65,6 @@ class RequestModel {
 
   @override
   String toString() {
-    return '$id $productPrice $productQuantity $productName $categoryName $companyId $companyName $userId $status $userName $userPhone $isComplete';
+    return '$id $productPrice $productQuantity $productName $categoryName $companyId $companyName $userId $status $userName $userPhone $userEmail $isComplete';
   }
 }

@@ -23,6 +23,7 @@
     "ProductPrice": "سعر المنتج",
     "UserName": "اسم المستخدم",
     "UserPhone": "رقم الهاتف",
+    "UserEmail": "البريد الإلكتروني",
     "CompanyName": "اسم الشركة",
     "NotAssign": "غير معين",
     "CompanyRecive": "الشركة استلمت الطلب",

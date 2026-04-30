@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:green_loop_admin/features/request_details/view_models/request_details_cubit/request_details_cubit.dart';
 import 'package:green_loop_admin/core/helper/get_image_name.dart';
 import 'package:green_loop_admin/core/utilies/extensions/app_extensions.dart';
 import 'package:green_loop_admin/features/request_details/views/widgets/request_details_list_tile.dart';
@@ -53,6 +55,21 @@ class RequestDetailsScreenBody extends StatelessWidget {
           RequestDetailsListTile(
             title: LocaleKeys.request_details_UserPhone.tr(),
             value: request.userPhone ?? LocaleKeys.request_details_NotAssign.tr(),
+          ),
+          BlocBuilder<RequestDetailsCubit, RequestDetailsState>(
+            builder: (context, state) {
+              String emailValue = request.userEmail ??
+                  LocaleKeys.request_details_NotAssign.tr();
+              if (state is GetUserEmailSuccess) {
+                emailValue = state.email;
+              } else if (state is GetUserEmailLoading) {
+                emailValue = "...";
+              }
+              return RequestDetailsListTile(
+                title: LocaleKeys.request_details_UserEmail.tr(),
+                value: emailValue,
+              );
+            },
           ),
           RequestDetailsListTile(
             title: LocaleKeys.request_details_CompanyName.tr(),
